@@ -1,0 +1,23 @@
+# CITATION.cff for ai-safety-code-oversight-bench (prepared 2026-12-05, not yet published).
+# repository-code points to the target name; it works only after the rename.
+# identifiers: none on purpose. No Zenodo record is proved to archive this repository
+# (see zenodo-map.md). Add `identifiers` with the concept DOI after the first release.
+# version and date-released: set when the release is cut.
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata from this file."
+type: software
+title: "Code oversight benchmark: how often AI code reviewers flag clean code"
+authors:
+  - family-names: Olivier
+    given-names: Antoine
+    orcid: "https://orcid.org/0009-0009-9710-3682"
+repository-code: "https://github.com/antoine-olivier/ai-safety-code-oversight-bench"
+url: "https://github.com/antoine-olivier/ai-safety-code-oversight-bench"
+license: MIT
+abstract: "Matched-pair benchmark of AI code oversight: 130 sealed pairs of clean and flawed code, 3,120 blind evaluations, three oversight harnesses compared."
+keywords:
+  - ai-safety
+  - ai-control
+  - code-review
+  - benchmark
+  - llm-evaluation
