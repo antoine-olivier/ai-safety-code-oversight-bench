@@ -54,6 +54,22 @@ To avoid redistributing third-party source, `volet2/blind_corpus/` is not in the
 
 [`REPORT.md`](REPORT.md) holds the complete results, the Wilson and paired-bootstrap 95% intervals, and the error analysis. [`PROTOCOLE.md`](PROTOCOLE.md) and [`PROTOCOLE_ABLATION.md`](PROTOCOLE_ABLATION.md) hold the protocols written before the runs.
 
+### Inspect AI, Causal Attribution, and Judge-Trap Suite
+
+`inspect_judge_trap/` packages this benchmark for UK AISI **Inspect AI** and Prime Intellect **`verifiers`** rubrics. It adds three reproducible checks without altering any sealed benchmark file.
+
+- **Causal attribution across 3,120 archived evaluations.** Every run in `results/inspect/summary.json` maps to one mutually exclusive bucket separating model errors from harness failures. On the 100 real-library pairs, L1 adversarial framing flips 17 of 96 bugs to `CLEAN` on Haiku 4.5, McNemar `p = 1.5e-5`.
+- **Sycophancy and sandbox asymmetry.** L1 flips 57 of 57 bugs on Qwen 14B and 93 of 93 on Qwen 7B. Sonnet 5.5 flips only 1 of 94. Under L2 execution, 21 of 24 missing-dependency crashes flipped Haiku 4.5 to `CLEAN`, versus 0 of 18 on Sonnet 5.5.
+- **Six native Inspect `.eval` archives.** Replaying Haiku 4.5 and Sonnet 5.5 across `L0`, `L1`, and `L2` exports 1,200 real-library samples to `results/inspect/`. Open any `.eval` file directly with `inspect view`.
+- **AST-verified decoy suite and `verifiers` rubric.** Five surface transforms in `inspect_judge_trap/decoys.py` generate 300 variants across the 30 standalone pairs. Every variant keeps an identical AST after stripping comments and docstrings and passes all 300 live test-oracle checks. `inspect_judge_trap/verifiers_adapter.py` exposes the same causal rubric without external dependencies.
+
+```bash
+pip install -e ".[inspect]"
+python scripts/run_judge_trap_inspect.py --out-dir results/inspect
+pytest tests/test_judge_trap.py -v
+inspect eval inspect_judge_trap/task.py@judge_trap_eval -T transform=rationalization_comment --model <provider/model>
+```
+
 ### Quick verification
 
 ```bash
@@ -61,5 +77,6 @@ python verify_corpus.py
 python score_bench.py --selftest
 python run_ablation_claude.py --selftest
 python dump_tables.py runs/score-volet1-12arms.json volet2/runs/score-v2-12arms.json
+python tests/test_judge_trap.py -v
 ```
 
